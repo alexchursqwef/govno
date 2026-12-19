@@ -69,7 +69,20 @@ void SpongePunchAudioProcessorEditor::paint(juce::Graphics& g)
     g.drawFittedText("CALIBRATE\nMY VOICE",side.toNearestInt().reduced(10).withHeight(48),juce::Justification::centred,2);
     auto ring=side.withSizeKeepingCentre(82,82).withY(side.getY()+72);
     g.setColour(juce::Colour(0xff593346)); g.drawEllipse(ring,8.0f);
-    g.setColour(juce::Colour(0xffd77e9f)); g.drawArc(ring.getX(),ring.getY(),ring.getWidth(),ring.getHeight(),-juce::MathConstants<float>::halfPi,juce::MathConstants<float>::pi*1.35f,true,6.0f);
+    g.setColour(juce::Colour(0xffd77e9f));
+
+juce::Path arcPath;
+arcPath.addArc(
+    ring.getX(),
+    ring.getY(),
+    ring.getWidth(),
+    ring.getHeight(),
+    -juce::MathConstants<float>::halfPi,
+    juce::MathConstants<float>::pi * 1.35f,
+    true
+);
+
+g.strokePath(arcPath, juce::PathStrokeType(6.0f));
     g.setColour(juce::Colours::white); g.setFont(juce::Font(22.0f,juce::Font::bold)); g.drawText("20s",ring.toNearestInt(),juce::Justification::centred);
     g.setFont(juce::Font(11.0f)); g.setColour(juce::Colour(0xffd4bdc8));
     g.drawFittedText("ANALYZE TIMBRE\nDETECT PITCH RANGE\nMATCH PARAMETERS\n\nLIVE INPUT METER",side.toNearestInt().reduced(12).withTrimmedTop(164),juce::Justification::centredLeft,5);
